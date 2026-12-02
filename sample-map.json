@@ -246,5 +246,37 @@
     "language": "python",
     "name": "evaluate",
     "path": "examples/14-evaluation-safety/python/evaluate.py"
+  },
+  {
+    "chapter": 6,
+    "source": "nova_part_2_chapters.md",
+    "section": "Run provider tools without replaying them locally",
+    "language": "python",
+    "name": "system_tools",
+    "path": "examples/06-reasoning-tools/python/system_tools.py"
+  },
+  {
+    "chapter": 11,
+    "source": "nova_part_4_chapters.md",
+    "section": "Build compatible index and query embeddings",
+    "language": "python",
+    "name": "embeddings",
+    "path": "examples/11-grounding/python/embeddings.py"
+  },
+  {
+    "chapter": 11,
+    "source": "nova_part_4_chapters.md",
+    "section": "Build compatible index and query embeddings",
+    "language": "csharp",
+    "name": "embeddings",
+    "path": "examples/11-grounding/csharp/embeddings/Program.cs"
+  },
+  {
+    "chapter": 18,
+    "source": "nova_performance_chapter.md",
+    "section": "Run the bounded companion exercise",
+    "language": "python",
+    "name": "benchmark",
+    "path": "examples/18-performance/python/benchmark.py"
   }
 ]

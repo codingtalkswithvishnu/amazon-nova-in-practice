@@ -18,3 +18,12 @@ Local verification: `python -m unittest discover -s tests -v`. Passing checks do
 not establish live account access or task quality on your data.
 
 Run `python examples/12-customisation/python/validate_data.py` from the repository root to validate the teaching records.
+
+The validator covers the text-only Nova 1 `bedrock-conversation-2024` teaching
+subset, including optional non-empty system text. It rejects unknown versions;
+it is not a validator for every Nova 2 reasoning or multimodal training format.
+The current [SageMaker Python SDK v3 guide](https://docs.aws.amazon.com/nova/latest/userguide/nova-forge-sdk.html)
+supersedes older Forge SDK instructions. Check the selected model, method, compute
+platform, output artifact and serving compatibility. Some multi-turn serverless
+training routes return a Restricted Model Package ARN rather than an S3 checkpoint.
+No training dependencies or paid jobs are added to this inference companion.

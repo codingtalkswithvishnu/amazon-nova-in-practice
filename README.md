@@ -11,7 +11,9 @@ separately.
 ## Start here
 
 Use Git, Python 3.12 or later and, for C# examples, the .NET 11 SDK. The checked
-baseline is Python 3.12.16, .NET SDK 11.0.100 and AWS .NET SDK packages 4.1.0.2.
+baseline is Python 3.12.16, .NET SDK 11.0.100 and AWS .NET SDK v4 packages pinned per project. The 2 December revision uses
+BedrockRuntime/Signin 4.1.1.1, BedrockAgentRuntime 4.1.0.3, SSO/SSOOIDC 4.1.0.4
+and Core 4.1.1.3. Python uses boto3/botocore 1.44.17.
 The lock includes the optional LangChain example and validation tools.
 .NET 11 is the latest stable release for this edition (10 November 2026), with
 STS support through 14 November 2028. See the [Microsoft support record](https://github.com/dotnet/core/blob/main/release-notes/11.0/README.md).
@@ -100,12 +102,17 @@ Keep credentials out of the repository.
 | 15 | [15-assistant-design](examples/15-assistant-design/README.md) | Offline assistant state transitions |
 | 16 | [16-industry-patterns](examples/16-industry-patterns/README.md) | Measurable industry pilot brief |
 | 17 | [17-official-guidance](examples/17-official-guidance/README.md) | Official-source model-use review card |
+| 18 | [18-performance](examples/18-performance/README.md) | Metrics, bounded load checks and hosting decisions |
 
 ## Example boundaries and model status
 
-Reviewed 18 November 2026. AWS lists Canvas, Reel 1.0/1.1 and first-generation
+Reviewed 2 December 2026. AWS lists Canvas, Reel 1.0/1.1 and first-generation
 Sonic as retired. Their preserved request contracts must not be treated as live
-endpoint instructions. The voice route uses maintained Nova 2 Sonic references
+endpoint instructions. Chapter 11 includes direct text embedding examples in Python and C#. Chapter 6 adds
+provider-tool request examples with separate approved routing. Chapter 18 supplies
+a bounded Python observation exercise. Offline timings are not model performance.
+
+The voice route uses maintained Nova 2 Sonic references
 and identifies Nova 2.5 Sonic as a newer catalogue option. Check the exact model's
 current lifecycle before making a paid request.
 

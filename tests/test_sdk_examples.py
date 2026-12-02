@@ -59,6 +59,24 @@ class RequestCheckingClient:
                     ]
             if name == "invoke_model":
                 body = json.loads(request["body"])
+                if body.get("taskType") == "SINGLE_EMBEDDING":
+                    return {
+                        "body": io.BytesIO(
+                            json.dumps(
+                                {
+                                    "embeddings": [
+                                        {
+                                            "embeddingType": "TEXT",
+                                            "embedding": [0.1]
+                                            * body["singleEmbeddingParams"][
+                                                "embeddingDimension"
+                                            ],
+                                        }
+                                    ]
+                                }
+                            ).encode()
+                        )
+                    }
                 if "taskType" in body:
                     # Local illustrative response, never a generated image claim.
                     return {
@@ -138,6 +156,8 @@ class CompleteExampleTests(unittest.TestCase):
                 "guardrails",
                 "validate_data",
                 "demo",
+                "system_tools",
+                "benchmark",
             }
         ]
         with tempfile.TemporaryDirectory() as directory:

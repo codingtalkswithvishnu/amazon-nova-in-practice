@@ -17,8 +17,5 @@ Never infer that an attached text policy filters an entire audio stream.
 
 Run commands from the **repository root** after completing the root README setup.
 
-| File | Command or purpose |
-| --- | --- |
-
 Local verification: `python -m unittest discover -s tests -v`. Passing checks do
 not establish live account access or task quality on your data.

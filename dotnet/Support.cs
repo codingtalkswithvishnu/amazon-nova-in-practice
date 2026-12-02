@@ -18,9 +18,11 @@ public static class Support
         if (response.StopReason != StopReason.End_turn && response.StopReason != StopReason.Stop_sequence)
             throw new InvalidOperationException("No complete final answer: " + response.StopReason);
         var blocks = response.Output?.Message?.Content;
-        if (blocks == null || blocks.Any(b => b.ToolUse != null))
+        if (blocks == null || blocks.Any(b => b.ToolUse != null &&
+            b.ToolUse.Type?.Value != "server_tool_use"))
             throw new InvalidOperationException("Expected final text");
-        var text = string.Concat(blocks.Where(b => b.Text != null).Select(b => b.Text));
+        var text = string.Concat(blocks.Select(b => b.Text ??
+            string.Concat(b.CitationsContent?.Content?.Select(c => c.Text) ?? Enumerable.Empty<string>())));
         if (string.IsNullOrWhiteSpace(text)) throw new InvalidOperationException("No final text");
         return text;
     }
@@ -31,9 +33,21 @@ public static class Support
         if (stop != "end_turn" && stop != "stop_sequence")
             throw new InvalidOperationException("No complete native answer: " + stop);
         var blocks = response.GetProperty("output").GetProperty("message").GetProperty("content");
-        var text = string.Concat(blocks.EnumerateArray()
-            .Where(b => b.TryGetProperty("text", out _))
-            .Select(b => b.GetProperty("text").GetString()));
+        if (blocks.EnumerateArray().Any(b => b.TryGetProperty("toolUse", out var tool) &&
+            (!tool.TryGetProperty("type", out var type) || type.GetString() != "server_tool_use")))
+            throw new InvalidOperationException("Unresolved client tool request");
+        var parts = new List<string>();
+        foreach (var block in blocks.EnumerateArray())
+        {
+            if (block.TryGetProperty("text", out var value) && value.ValueKind == JsonValueKind.String)
+                parts.Add(value.GetString()!);
+            if (block.TryGetProperty("citationsContent", out var cited) &&
+                cited.TryGetProperty("content", out var content))
+                foreach (var part in content.EnumerateArray())
+                    if (part.TryGetProperty("text", out var citedText) && citedText.ValueKind == JsonValueKind.String)
+                        parts.Add(citedText.GetString()!);
+        }
+        var text = string.Concat(parts);
         if (string.IsNullOrWhiteSpace(text)) throw new InvalidOperationException("No final text");
         return text;
     }

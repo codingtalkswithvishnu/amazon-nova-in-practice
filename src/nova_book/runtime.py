@@ -36,14 +36,24 @@ def stream_text(events):
 
 
 def text_reply(response):
-    """Return only final text blocks; reject truncation, tools and blocked output."""
+    """Return final text; allow completed server-tool traces, never client calls."""
     if response.get("stopReason") not in {"end_turn", "stop_sequence"}:
         raise ResponseError(f"No complete answer: {response.get('stopReason')}")
     try:
         blocks = response["output"]["message"]["content"]
-        if not isinstance(blocks, list) or any("toolUse" in b for b in blocks):
+        if not isinstance(blocks, list) or any(
+            "toolUse" in b and b["toolUse"].get("type") != "server_tool_use"
+            for b in blocks
+        ):
             raise ResponseError("Expected final text, received a tool request")
-        text = "".join(b["text"] for b in blocks if isinstance(b.get("text"), str))
+        text_parts = []
+        for block in blocks:
+            if isinstance(block.get("text"), str):
+                text_parts.append(block["text"])
+            for part in block.get("citationsContent", {}).get("content", []):
+                if isinstance(part.get("text"), str):
+                    text_parts.append(part["text"])
+        text = "".join(text_parts)
     except (KeyError, TypeError, AttributeError) as exc:
         raise ResponseError("Malformed response content") from exc
     if not text.strip():
